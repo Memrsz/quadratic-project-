@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quadratic Solver — Quadratic Solver & Rubric</title>
+  <style>
+    :root{--accent:#2b79c6;--muted:#f3f4f6;--card:#ffffff;--ok:#1f9d55}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; margin:0; background:#f7f8fa; color:#111}
+    header{background:linear-gradient(90deg,var(--accent),#2fa6e0); color:white; padding:1.25rem}
+    .wrap{max-width:900px;margin:1.5rem auto;padding:1rem}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:1rem}
+    .card{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+    label{display:block;font-weight:600;margin-top:.5rem}
+    input[type=number], input[type=text], textarea{width:100%;padding:.5rem;margin-top:.25rem;border:1px solid #ddd;border-radius:6px}
+    button{background:var(--accent);color:white;border:none;padding:.6rem .9rem;border-radius:6px;cursor:pointer}
+    .small{font-size:.9rem;color:#555}
+    table{width:100%;border-collapse:collapse;margin-top:.5rem}
+    th,td{border:1px solid #cfcfcf;padding:.5rem;text-align:left}
+    th{background:#eaf3ff}
+    .points{width:64px;text-align:center;font-weight:700;color:#c53030}
+    .total{background:#fde7e4;font-weight:700;color:#c53030}
+    .check-row{display:flex;align-items:center;gap:.5rem}
+    .notes{margin-top:.5rem}
+    .actions{display:flex;gap:.5rem;align-items:center;margin-top:.75rem}
+    .print-note{font-size:.85rem;color:#666}
+    footer{margin:2rem 0;text-align:center;color:#666;font-size:.9rem}
+    @media (max-width:880px){ .grid{grid-template-columns:1fr} .card{padding:.75rem} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1 style="margin:.1rem 0">Quadratic Solver</h1>
+      <div class="small">An interactive page that demonstrates the math concept and includes a rubric checklist for grading.</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <!-- Left: Solver and explanation -->
+      <section class="card">
+        <h2>Quadratic Solver</h2>
+        <p class="small">Solve ax² + bx + c = 0 — enter numbers and press Solve.</p>
+
+        <label for="a">a</label>
+        <input id="a" type="number" step="any" value="1" />
+
+        <label for="b">b</label>
+        <input id="b" type="number" step="any" value="0" />
+
+        <label for="c">c</label>
+        <input id="c" type="number" step="any" value="-1" />
+
+        <div class="actions">
+          <button id="solve">Solve</button>
+          <button id="reset" style="background:#777">Reset</button>
+          <button id="print" style="background:#1f9d55">Print / Download</button>
+        </div>
+
+        <div id="out" style="margin-top:1rem;padding:.8rem;background:var(--muted);border-radius:6px" aria-live="polite">
+          Results will appear here.
+        </div>
+
+        <h3 style="margin-top:1rem">How it works (short)</h3>
+        <p class="small">This solver computes the discriminant D = b² − 4ac and returns real or complex roots. Use this section when explaining accuracy and functionality.</p>
+      </section>
+
+      <!-- Right: Rubric and submission -->
+      <aside class="card">
+        <h2 style="margin-top:0">Rubric & Submission</h2>
+        <p class="small">Teacher rubric — check items you satisfy and add short notes for each criterion.</p>
+
+        <form id="rubricForm">
+          <table>
+            <thead>
+              <tr><th>Criteria</th><th class="points">Points</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" name="func" id="func" data-points="3" />
+                    <label for="func" style="margin:0">Functionality & Accuracy</label>
+                  </div>
+                  <textarea placeholder="Notes for functionality (what you implemented)" id="note-func" class="notes"></textarea>
+                </td>
+                <td class="points">3</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" id="design" data-points="2" />
+                    <label for="design" style="margin:0">Design & User Experience</label>
+                  </div>
+                  <textarea placeholder="Notes about design and UX" id="note-design" class="notes"></textarea>
+                </td>
+                <td class="points">2</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" id="interactive" data-points="2" />
+                    <label for="interactive" style="margin:0">Interactive Elements</label>
+                  </div>
+                  <textarea placeholder="What interactive elements are included" id="note-interactive" class="notes"></textarea>
+                </td>
+                <td class="points">2</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" id="innovation" data-points="1" />
+                    <label for="innovation" style="margin:0">Innovation</label>
+                  </div>
+                  <textarea placeholder="Explain any innovative aspects" id="note-innovation" class="notes"></textarea>
+                </td>
+                <td class="points">1</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" id="clarity" data-points="1" />
+                    <label for="clarity" style="margin:0">Clarity & Ease of Use</label>
+                  </div>
+                  <textarea placeholder="How the app is clear/easy to use" id="note-clarity" class="notes"></textarea>
+                </td>
+                <td class="points">1</td>
+              </tr>
+
+              <tr>
+                <td>
+                  <div class="check-row">
+                    <input type="checkbox" id="date" data-points="2" />
+                    <label for="date" style="margin:0">Submission Date</label>
+                  </div>
+                  <input type="text" id="subdate" placeholder="Enter submission date (MM/DD/YYYY)" style="margin-top:.4rem" />
+                </td>
+                <td class="points">2</td>
+              </tr>
+
+              <tr class="total">
+                <td style="font-weight:700">Total</td>
+                <td class="points" id="totalPoints">0 / 10</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:.8rem;display:flex;gap:.5rem;flex-direction:column">
+            <label for="student-name">Student name</label>
+            <input id="student-name" type="text" placeholder="Your name" required />
+            <label for="teacher-comments">Optional: Teacher comments</label>
+            <textarea id="teacher-comments" placeholder="Teacher can add comments here"></textarea>
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <button type="button" id="summaryBtn">Generate Submission Summary</button>
+              <button type="button" id="clearBtn" style="background:#777">Clear Notes</button>
+            </div>
+            <div class="print-note">Use <strong>Print / Download</strong> to save or show the page to your teacher.</div>
+          </div>
+        </form>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:1rem">
+      <h3>Submission Summary (preview)</h3>
+      <div id="summary" style="white-space:pre-wrap;padding:.6rem;background:var(--muted);border-radius:6px">No summary yet. Click "Generate Submission Summary".</div>
+    </section>
+  </main>
+
+  <footer>Quadratic Solver — Generated page</footer>
+
+  <script>
+    // Solver
+    function solveQuadratic(a,b,c){
+      a = Number(a); b = Number(b); c = Number(c);
+      if (a === 0) {
+        if (b === 0) return { type: 'degenerate', text: c === 0 ? 'All real numbers (0 = 0)' : 'No solution' };
+        return { type: 'linear', roots: [ (-c / b) ] };
+      }
+      const D = b*b - 4*a*c;
+      if (D > 0) {
+        const r1 = (-b + Math.sqrt(D)) / (2*a);
+        const r2 = (-b - Math.sqrt(D)) / (2*a);
+        return { type: 'two', D, roots: [r1, r2] };
+      } else if (D === 0) {
+        const r = -b / (2*a);
+        return { type: 'one', D, roots: [r] };
+      } else {
+        const real = -b / (2*a);
+        const imag = Math.sqrt(-D) / (2*a);
+        return { type: 'complex', D, roots: [ real + ' + ' + imag + 'i', real + ' - ' + imag + 'i' ] };
+      }
+    }
+
+    const out = document.getElementById('out');
+    document.getElementById('solve').addEventListener('click', () => {
+      const a = document.getElementById('a').value;
+      const b = document.getElementById('b').value;
+      const c = document.getElementById('c').value;
+      const res = solveQuadratic(a,b,c);
+      if (res.type === 'degenerate') out.textContent = res.text;
+      else if (res.type === 'linear') out.innerHTML = '<strong>Linear solution:</strong> x = ' + res.roots[0];
+      else if (res.type === 'two') out.innerHTML = '<strong>Two real roots:</strong> x1 = ' + res.roots[0] + ', x2 = ' + res.roots[1] + '<br>Discriminant: ' + res.D;
+      else if (res.type === 'one') out.innerHTML = '<strong>One real root:</strong> x = ' + res.roots[0] + '<br>Discriminant: ' + res.D;
+      else out.innerHTML = '<strong>Complex roots:</strong> ' + res.roots.join(', ') + '<br>Discriminant: ' + res.D;
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      document.getElementById('a').value = 1;
+      document.getElementById('b').value = 0;
+      document.getElementById('c').value = -1;
+      out.textContent = 'Results will appear here.';
+    });
+
+    // Rubric scoring
+    const checkboxes = Array.from(document.querySelectorAll('input[type=checkbox]'));
+    function updateTotal(){
+      let total = 0;
+      checkboxes.forEach(cb => { if (cb.checked) total += Number(cb.dataset.points || 0) });
+      document.getElementById('totalPoints').textContent = total + ' / 10';
+    }
+    checkboxes.forEach(cb => cb.addEventListener('change', updateTotal));
+    updateTotal();
+
+    // Summary generation for submission
+    document.getElementById('summaryBtn').addEventListener('click', () => {
+      const name = document.getElementById('student-name').value || '(no name)';
+      const date = document.getElementById('subdate').value || '(no date)';
+      const lines = [];
+      lines.push('Student: ' + name);
+      lines.push('Submission date: ' + date);
+      lines.push('');
+      const entries = [
+        {id:'func', label:'Functionality & Accuracy', pts:3, noteId:'note-func'},
+        {id:'design', label:'Design & User Experience', pts:2, noteId:'note-design'},
+        {id:'interactive', label:'Interactive Elements', pts:2, noteId:'note-interactive'},
+        {id:'innovation', label:'Innovation', pts:1, noteId:'note-innovation'},
+        {id:'clarity', label:'Clarity & Ease of Use', pts:1, noteId:'note-clarity'},
+        {id:'date', label:'Submission Date', pts:2, noteId:''}
+      ];
+      let total = 0;
+      entries.forEach(e => {
+        const cb = document.getElementById(e.id);
+        const checked = cb && cb.checked;
+        if (checked) total += e.pts;
+        const note = e.noteId ? (document.getElementById(e.noteId).value || '') : '';
+        lines.push(e.label + ': ' + (checked ? 'Yes' : 'No') + (note ? ' — ' + note : ''));
+      });
+      lines.push('');
+      lines.push('Total points (checked): ' + total + ' / 10');
+      const teacherComments = document.getElementById('teacher-comments').value || '';
+      if (teacherComments) {
+        lines.push('');
+        lines.push('Teacher comments:');
+        lines.push(teacherComments);
+      }
+      document.getElementById('summary').textContent = lines.join('\n');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      Array.from(document.querySelectorAll('textarea')).forEach(t => t.value = '');
+      Array.from(document.querySelectorAll('input[type=checkbox]')).forEach(cb => cb.checked = false);
+      document.getElementById('student-name').value = '';
+      document.getElementById('teacher-comments').value = '';
+      document.getElementById('subdate').value = '';
+      updateTotal();
+      document.getElementById('summary').textContent = 'No summary yet. Click "Generate Submission Summary".';
+    });
+
+    // Print / Download: open print dialog
+    document.getElementById('print').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
